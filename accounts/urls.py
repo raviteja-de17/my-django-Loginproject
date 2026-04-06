@@ -1,15 +1,17 @@
 from django.urls import path
-from django.shortcuts import redirect
-from .views import signup_view, login_view, dashboard, logout_view, all_users, delete_user, edit_user
+from . import views
 
 urlpatterns = [
-    path('', lambda request: redirect('login')),
-    path('signup/', signup_view, name='signup'),
-    path('login/', login_view, name='login'),
-    path('dashboard/', dashboard, name='dashboard'),
-    path('logout/', logout_view, name='logout'),
+    path('', views.login_view, name='home'),
 
-    path('users/', all_users, name='all_users'),
-    path('delete-user/<int:user_id>/', delete_user, name='delete_user'),
-    path('edit-user/<int:user_id>/', edit_user, name='edit_user'),
+    path('signup/', views.signup_view, name='signup'),
+    path('login/', views.login_view, name='login'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('logout/', views.logout_view, name='logout'),
+
+    path('users/', views.all_users, name='all_users'),
+    path('delete-user/<int:user_id>/', views.delete_user, name='delete_user'),
+    path('edit-user/<int:user_id>/', views.edit_user, name='edit_user'),
+
+    path('edit-profile/', views.edit_profile, name='edit_profile'),
 ]

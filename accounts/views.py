@@ -1,29 +1,44 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
-from django.contrib.auth.decorators import login_required, user_passes_test
-
-def is_admin(user):
-    return user.is_superuser
+from django.contrib.auth.decorators import login_required
 
 
+# ✅ Edit own profile
 @login_required
-@user_passes_test(is_admin)
+def edit_profile(request):
+    user = request.user
+
+    if request.method == "POST":
+        user.username = request.POST.get('username')
+        user.email = request.POST.get('email')
+        user.save()
+        return redirect('dashboard')
+
+    return render(request, 'edit_user.html', {'user': user})
+
+
+# ✅ View all users (NO ADMIN CHECK)
+@login_required
 def all_users(request):
     users = User.objects.all()
     return render(request, 'all_users.html', {'users': users})
 
 
+# ✅ Delete user (NO ADMIN CHECK)
 @login_required
-@user_passes_test(is_admin)
 def delete_user(request, user_id):
     user = get_object_or_404(User, id=user_id)
-    user.delete()
+
+    if request.method == "POST":
+        user.delete()
+        return redirect('all_users')
+
     return redirect('all_users')
 
 
+# ✅ Edit any user (NO ADMIN CHECK)
 @login_required
-@user_passes_test(is_admin)
 def edit_user(request, user_id):
     user = get_object_or_404(User, id=user_id)
 
@@ -36,6 +51,7 @@ def edit_user(request, user_id):
     return render(request, 'edit_user.html', {'user': user})
 
 
+# ✅ Dashboard
 @login_required
 def dashboard(request):
     return render(request, 'dashboard.html', {
@@ -44,11 +60,13 @@ def dashboard(request):
     })
 
 
+# ✅ Logout
 def logout_view(request):
     logout(request)
     return redirect('login')
 
 
+# ✅ Login
 def login_view(request):
     if request.method == "POST":
         username = request.POST.get('username')
@@ -65,6 +83,7 @@ def login_view(request):
     return render(request, 'login.html')
 
 
+# ✅ Signup
 def signup_view(request):
     if request.method == "POST":
         username = request.POST.get('username')

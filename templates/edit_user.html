@@ -2,22 +2,93 @@
 <html>
 <head>
     <title>Edit User</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4facfe;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #555;
+        }
+
+        .back-link:hover {
+            color: #000;
+        }
+    </style>
+
 </head>
 <body>
 
-<h2>Edit User</h2>
+<div class="container">
+    <h2>Edit User</h2>
 
-<form method="POST">
-    {% csrf_token %}
+    <form method="POST">
+        {% csrf_token %}
 
-    <label>Username:</label><br>
-    <input type="text" name="username" value="{{ user.username }}"><br><br>
+        <label>Username:</label>
+        <input type="text" name="username" value="{{ user.username }}">
 
-    <label>Email:</label><br>
-    <input type="email" name="email" value="{{ user.email }}"><br><br>
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ user.email }}">
 
-    <button type="submit">Update</button>
-</form>
+        <button type="submit">Update</button>
+    </form>
+
+    <!-- Optional back button -->
+    <a href="/dashboard/" class="back-link">← Back to Dashboard</a>
+</div>
 
 </body>
 </html>
