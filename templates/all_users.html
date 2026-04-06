@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        table {
+            width: 60%;
+            margin: 50px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+        }
+
+        a.delete {
+            background: red;
+            color: white;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a.delete:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">All Users</h2>
+
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <a href="{% url 'edit_user' user.id %}">Edit</a> |
+    
+          <a class="delete"
+             href="{% url 'delete_user' user.id %}"
+             onclick="return confirm('Are you sure?')">
+             Delete
+          </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
