@@ -25,7 +25,8 @@
         {% endif %}
 
         <!-- Form -->
-        <form method="POST" action="/login/" class="space-y-4">
+        <!-- ✅ FIXED HERE (removed action) -->
+        <form method="POST" class="space-y-4">
             {% csrf_token %}
 
             <!-- Username -->

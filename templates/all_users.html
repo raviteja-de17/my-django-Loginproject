@@ -2,7 +2,6 @@
 <html>
 <head>
     <title>All Users</title>
-
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -12,7 +11,7 @@
         }
 
         .container {
-            width: 700px;
+            width: 800px;
             margin: 60px auto;
             background: white;
             padding: 25px;
@@ -35,12 +34,14 @@
             background: #4facfe;
             color: white;
             padding: 12px;
+            text-align: center;
         }
 
         td {
             padding: 10px;
             border-bottom: 1px solid #ddd;
             color: #333;
+            text-align: center;
         }
 
         tr:hover {
@@ -59,26 +60,15 @@
             color: white;
             border-radius: 5px;
             font-size: 14px;
-            transition: 0.3s;
             border: none;
             cursor: pointer;
         }
 
-        .edit {
-            background: #007bff;
-        }
+        .edit { background: #007bff; }
+        .edit:hover { background: #0056b3; }
 
-        .edit:hover {
-            background: #0056b3;
-        }
-
-        .delete {
-            background: #ff4b5c;
-        }
-
-        .delete:hover {
-            background: #cc0000;
-        }
+        .delete { background: #ff4b5c; }
+        .delete:hover { background: #cc0000; }
 
         .back {
             display: block;
@@ -87,9 +77,7 @@
             background: #555;
         }
 
-        .back:hover {
-            background: #222;
-        }
+        .back:hover { background: #222; }
     </style>
 </head>
 <body>
@@ -99,24 +87,25 @@
 
     <table>
         <tr>
-            <th>Username</th>
-            <th>Email</th>
+            <th>ID</th>               <!-- ✅ -->
+            <th>Username</th>         <!-- ✅ -->
+            <th>Email</th>            <!-- ✅ -->
+            <th>Date Joined</th>      <!-- ✅ -->
             <th>Actions</th>
         </tr>
 
         {% for user in users %}
         <tr>
-            <td>{{ user.username }}</td>
-            <td>{{ user.email }}</td>
-           <td class="actions">
-
-             <a href="/edit-user/{{ user.id }}/" class="edit">Edit</a>
-
-             <form action="/delete-user/{{ user.id }}/" method="POST" style="display:inline;">
-              {% csrf_token %}
-              <button type="submit" class="delete">Delete</button>
-             </form>
-             
+            <td>{{ user.id }}</td>                          <!-- ✅ -->
+            <td>{{ user.username }}</td>                    <!-- ✅ -->
+            <td>{{ user.email }}</td>                       <!-- ✅ -->
+            <td>{{ user.date_joined|date:"Y-m-d H:i" }}</td> <!-- ✅ -->
+            <td class="actions">
+                <a href="/edit-user/{{ user.id }}/" class="edit">Edit</a>
+                <form action="/delete-user/{{ user.id }}/" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="delete">Delete</button>
+                </form>
             </td>
         </tr>
         {% endfor %}
